@@ -30,12 +30,22 @@ REVIEW = (
 )
 
 
+def validate(review: str) -> str:
+    """Return the review unchanged, or fail before anything is written."""
+    if not 1 <= len(review) <= MAX_CHARS:
+        raise ValueError("review must be 1 to 199 characters")
+    if "\n" in review:
+        raise ValueError("review must be one line")
+    if "star" not in review:
+        raise ValueError("review must carry its star rating")
+    return review
+
+
 def main() -> None:
-    assert 1 <= len(REVIEW) <= MAX_CHARS, "review must be 1 to 199 characters"
-    assert "\n" not in REVIEW, "review must be one line"
+    review = validate(REVIEW)
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(REVIEW + "\n", encoding="utf-8")
+    (output_dir / "entry.txt").write_text(review + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
